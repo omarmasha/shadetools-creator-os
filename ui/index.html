@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShadeTools Creator OS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="titlebar">
+      <div class="titlebar-brand pywebview-drag-region">
+        <img src="assets/s_ball_pixel.png" alt="ShadeTools" class="titlebar-logo pixel-image">
+        <span>SHADETOOLS CREATOR OS</span>
+        <span class="titlebar-version">V6.2.2</span>
+      </div>
+      <div class="titlebar-center pywebview-drag-region"><span class="status-dot"></span> NATIVE DESKTOP MODE</div>
+      <div class="window-controls">
+        <button id="minimize-btn" class="window-button" aria-label="Minimize">—</button>
+        <button id="maximize-btn" class="window-button" aria-label="Maximize">□</button>
+        <button id="close-btn" class="window-button close" aria-label="Close">×</button>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="brand-card">
+        <img src="assets/s_ball_pixel.png" alt="S logo" class="brand-logo pixel-image">
+        <div>
+          <div class="brand-name">SHADETOOLS OS</div>
+          <div class="brand-subtitle">CREATOR OPERATIONS</div>
+        </div>
+      </div>
+
+      <div class="system-state">
+        <div>
+          <span class="eyebrow">SYSTEM STATUS</span>
+          <strong id="system-status">READY</strong>
+        </div>
+        <span id="system-led" class="system-led"></span>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span>DASHBOARD</span></button>
+        <button class="nav-item" data-page="search"><span class="nav-icon">⌕</span><span>NEW SEARCH</span></button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">▣</span><span>SAVED SEARCHES</span></button>
+        <button class="nav-item" data-page="database"><span class="nav-icon">▤</span><span>DATABASE</span></button>
+        <button class="nav-item" data-page="outreach"><span class="nav-icon">✉</span><span>OUTREACH READY</span><span id="nav-ready-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-page="review"><span class="nav-icon">◉</span><span>NEEDS REVIEW</span><span id="nav-review-count" class="nav-count muted">0</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>SETTINGS</span></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-info pixel-corners">
+        <div class="mini-row"><span>ENVIRONMENT</span><strong>DESKTOP</strong></div>
+        <div class="mini-row"><span>DATABASE</span><strong>SQLITE</strong></div>
+        <div class="mini-row"><span>DEFAULT</span><strong>UAE · QATAR · KSA</strong></div>
+        <div class="mini-row"><span>VERSION</span><strong id="version-label">6.2.0</strong></div>
+      </div>
+      <div class="sidebar-footer">BUILT BY SHADETOOLS</div>
+    </aside>
+
+    <main class="workspace">
+      <section id="page-dashboard" class="page active">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">CONTROL CENTER</span>
+            <h1>Creator discovery,<br><span>controlled from the center.</span></h1>
+            <p>Find creator partners, verify their base country and public contact routes, then keep every lead organized in one place.</p>
+          </div>
+          <button class="primary-action" data-go-search><span>START NEW SEARCH</span><b>→</b></button>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card"><span class="metric-icon">⌕</span><div><span>CREATORS SAVED</span><strong id="metric-creators">0</strong><small>all grouped profiles</small></div></article>
+          <article class="metric-card"><span class="metric-icon">◎</span><div><span>COUNTRY VERIFIED</span><strong id="metric-country">0</strong><small>independent evidence</small></div></article>
+          <article class="metric-card"><span class="metric-icon">↗</span><div><span>CONTACT READY</span><strong id="metric-contact">0</strong><small>actionable route found</small></div></article>
+          <article class="metric-card accent"><span class="metric-icon">✉</span><div><span>OUTREACH READY</span><strong id="metric-ready">0</strong><small>all strict checks passed</small></div></article>
+          <article class="metric-card"><span class="metric-icon">◇</span><div><span>DUPLICATES BLOCKED</span><strong id="metric-duplicates">0</strong><small>previous selections</small></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel recent-panel pixel-corners">
+            <div class="panel-heading"><div><span class="eyebrow">DATABASE FEED</span><h2>Recent creators</h2></div><button class="text-button" data-page-link="database">VIEW DATABASE →</button></div>
+            <div id="recent-creators" class="creator-list empty-state">No creator records yet.</div>
+          </section>
+
+          <section class="panel active-search-card pixel-corners">
+            <div class="panel-heading"><div><span class="eyebrow">LATEST OPERATION</span><h2>Search status</h2></div><span id="dashboard-job-badge" class="status-badge">IDLE</span></div>
+            <div id="dashboard-job-empty" class="center-empty">
+              <img src="assets/robot_face_pixel.png" class="bot-face pixel-image" alt="ShadeTools bot">
+              <p>Your bot is ready for a new creator brief.</p>
+            </div>
+            <div id="dashboard-job-live" class="job-summary hidden">
+              <div class="job-progress-track"><div id="dashboard-job-progress" class="job-progress-fill"></div></div>
+              <strong id="dashboard-job-message">Preparing…</strong>
+              <small id="dashboard-job-meta"></small>
+              <button class="secondary-action" id="dashboard-open-job">OPEN SEARCH</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="page-search" class="page">
+        <div class="search-layout">
+          <section class="chat-panel pixel-corners">
+            <div class="chat-header">
+              <div class="bot-identity">
+                <div class="bot-avatar-wrap"><img src="assets/robot_face_pixel.png" class="bot-face pixel-image" alt="Bot face"><span></span></div>
+                <div><span class="eyebrow">SHADEBOT · CREATOR DESK</span><h2>Tell me who you need</h2></div>
+              </div>
+              <div class="chat-header-actions">
+                <button id="use-built-in-brief" class="preset-action" title="Use the built-in ShadeTools search brief">USE BUILT-IN BRIEF</button>
+                <button id="restart-chat" class="icon-action" title="Start the conversation again">↻</button>
+              </div>
+            </div>
+
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+            <div id="typing-indicator" class="typing-row hidden">
+              <img src="assets/robot_face_pixel.png" class="message-avatar pixel-image" alt="">
+              <div class="typing-bubble"><i></i><i></i><i></i></div>
+            </div>
+
+            <div id="quick-replies" class="quick-replies"></div>
+            <div id="chat-error" class="inline-error hidden"></div>
+
+            <form id="chat-form" class="chat-composer">
+              <input id="chat-input" type="text" autocomplete="off" placeholder="Type your answer…" aria-label="Your answer">
+              <button id="send-answer" type="submit" aria-label="Send answer">➜</button>
+            </form>
+          </section>
+
+          <aside class="search-side">
+            <section class="panel search-brief pixel-corners">
+              <div class="panel-heading"><div><span class="eyebrow">CURRENT BRIEF</span><h2>Search blueprint</h2></div><span class="tiny-led"></span></div>
+              <dl id="brief-summary" class="brief-list">
+                <div><dt>CREATORS</dt><dd>—</dd></div>
+                <div><dt>COUNTRIES</dt><dd>—</dd></div>
+                <div><dt>PLATFORMS</dt><dd>—</dd></div>
+                <div><dt>NICHES</dt><dd>—</dd></div>
+                <div><dt>SEARCH MODE</dt><dd>—</dd></div>
+                <div><dt>TIER MIX</dt><dd>MINIMUM 65% LOW</dd></div>
+                <div><dt>VERIFICATION</dt><dd>STRICT COUNTRY + CONTACT</dd></div>
+                <div><dt>DUPLICATES</dt><dd>BLOCK PREVIOUS</dd></div>
+              </dl>
+            </section>
+
+            <section id="search-progress-panel" class="panel progress-panel pixel-corners hidden">
+              <div class="panel-heading"><div><span class="eyebrow">LIVE SEARCH</span><h2 id="progress-title">In progress</h2></div><span id="progress-percent">0%</span></div>
+              <div class="large-progress"><div id="progress-fill"></div></div>
+              <div class="progress-stats">
+                <div><span>CURRENT</span><strong id="progress-current">0</strong></div>
+                <div><span>TOTAL</span><strong id="progress-total">0</strong></div>
+                <div><span>SELECTED</span><strong id="progress-selected">0</strong></div>
+              </div>
+              <p id="progress-message">Preparing search engine…</p>
+              <div class="progress-actions">
+                <button id="cancel-search" class="danger-action">CANCEL SEARCH</button>
+                <button id="open-results-after" class="secondary-action hidden">VIEW RESULTS</button>
+              </div>
+              <details class="log-view"><summary>LIVE ENGINE LOG</summary><pre id="live-log"></pre></details>
+            </section>
+
+            <section class="panel safeguards pixel-corners">
+              <span class="eyebrow">AUTOMATIC SAFEGUARDS</span>
+              <ul>
+                <li>Base country must be backed by independent public evidence</li>
+                <li>Contact routes include email, WhatsApp, phone, forms, Telegram, and official DMs</li>
+                <li>Cross-platform identity grouping</li>
+                <li>Previously selected creators blocked</li>
+                <li>65% Low-tier target protected</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="page-history" class="page">
+        <div class="section-title"><div><span class="eyebrow">RUN ARCHIVE</span><h1>Saved searches</h1></div><button class="primary-action compact" data-go-search>NEW SEARCH</button></div>
+        <div id="history-list" class="history-grid"></div>
+      </section>
+
+      <section id="page-database" class="page data-page" data-status-filter="">
+        <div class="section-title"><div><span class="eyebrow">CREATOR DATABASE</span><h1>Creator directory</h1></div><div class="section-actions"><button id="open-output" class="secondary-action">OPEN OUTPUT FOLDER</button><button id="open-excel" class="primary-action compact">OPEN EXCEL</button></div></div>
+        <div id="database-filters" class="filter-bar">
+          <input id="database-search" type="search" placeholder="Search creator, niche, country, or contact…">
+          <select id="country-filter"><option value="">ALL COUNTRIES</option></select>
+          <select id="tier-filter"><option value="">ALL TIERS</option></select>
+          <select id="platform-filter"><option value="">ALL PLATFORMS</option></select>
+          <select id="status-filter"><option value="">ALL STATUSES</option></select>
+          <button id="refresh-database" class="secondary-action">REFRESH</button>
+        </div>
+        <div class="table-shell pixel-corners"><table class="creator-table"><thead><tr><th>CREATOR</th><th>FOLLOWERS</th><th>COUNTRY</th><th>NICHE</th><th>TIER</th><th>STATUS</th><th>CONTACT</th><th></th></tr></thead><tbody id="database-body"></tbody></table><div id="database-empty" class="center-empty hidden">No creators match these filters.</div></div>
+      </section>
+
+      <section id="page-outreach" class="page data-page" data-status-filter="Outreach Ready">
+        <div class="section-title"><div><span class="eyebrow">CAMPAIGN PIPELINE</span><h1>Outreach ready</h1></div><button id="outreach-excel" class="primary-action compact">OPEN EXCEL</button></div>
+        <div class="table-shell pixel-corners"><table class="creator-table"><thead><tr><th>CREATOR</th><th>FOLLOWERS</th><th>COUNTRY</th><th>NICHE</th><th>PLATFORM</th><th>BEST CONTACT</th><th>SCORE</th><th></th></tr></thead><tbody id="outreach-body"></tbody></table><div id="outreach-empty" class="center-empty hidden">No creators are outreach ready yet.</div></div>
+      </section>
+
+      <section id="page-review" class="page data-page" data-status-filter="Needs Review">
+        <div class="section-title"><div><span class="eyebrow">HUMAN CHECKPOINT</span><h1>Needs review</h1></div></div>
+        <div class="table-shell pixel-corners"><table class="creator-table"><thead><tr><th>CREATOR</th><th>FOLLOWERS</th><th>COUNTRY</th><th>NICHE</th><th>ISSUE</th><th>SCORE</th><th></th></tr></thead><tbody id="review-body"></tbody></table><div id="review-empty" class="center-empty hidden">No creators currently need review.</div></div>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="section-title"><div><span class="eyebrow">SYSTEM CONFIGURATION</span><h1>Settings</h1></div></div>
+        <div class="settings-grid">
+          <section class="panel pixel-corners"><span class="eyebrow">SEARCH DEFAULTS</span><h2>Search speed and safeguards</h2><div class="setting-row"><div><strong>TikTok mode</strong><p>Discovery-only saves TikTok usernames quickly; linked profiles can still verify the creator.</p></div><select id="setting-tiktok"><option value="discovery">DISCOVERY ONLY</option><option value="disabled">DISABLED</option><option value="deep">DEEP INSPECTION</option></select></div><div class="setting-row"><div><strong>Duplicate protection</strong><p>Exclude every previously selected creator.</p></div><label class="switch"><input id="setting-duplicates" type="checkbox" checked><span></span></label></div><div class="setting-row"><div><strong>Interface animation</strong><p>Typing, scan lines, message transitions, and subtle glow.</p></div><label class="switch"><input id="setting-animations" type="checkbox" checked><span></span></label></div></section>
+          <section class="panel pixel-corners built-in-answer-panel">
+            <span class="eyebrow">CHAT SHORTCUT</span>
+            <h2>Built-in ShadeTools answer</h2>
+            <p>Type <strong>Use the ShadeTools default brief</strong> at any question, or use the button below. The bot will fill the standard search and show it for confirmation before starting.</p>
+            <textarea id="built-in-answer-text" readonly>Find 50 creators in UAE, Qatar, and KSA across YouTube, Instagram, TikTok, and Twitch. Focus on Gaming, Technology, and Lifestyle. Use Balanced mode, keep at least 65% Low tier, verify base country and a public contact route, and exclude previously selected creators.</textarea>
+            <div class="setting-actions">
+              <button id="settings-use-built-in" class="secondary-action">USE IN CHAT</button>
+              <button id="copy-built-in-answer" class="secondary-action">COPY ANSWER</button>
+            </div>
+          </section>
+          <section class="panel pixel-corners"><span class="eyebrow">CONNECTION</span><h2>YouTube API</h2><div id="api-key-state" class="connection-state"><span></span><div><strong>CHECKING</strong><p>Your key is read only from the private .env file.</p></div></div><p class="privacy-note">The desktop interface never displays your API key and search logs automatically hide key-like values.</p></section>
+          <section class="panel pixel-corners danger-zone"><span class="eyebrow">RECOVERY</span><h2>Reset search state</h2><p>Use this only if a search was interrupted. It does not delete creators, selections, Excel files, or your API key.</p><button id="reset-search-state" class="danger-action">RESET ACTIVE SEARCH STATE</button></section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="creator-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card pixel-corners">
+      <button id="close-modal" class="modal-close">×</button>
+      <div id="creator-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+  <div id="startup-screen" class="startup-screen">
+    <img src="assets/s_ball_pixel.png" class="startup-logo pixel-image" alt="ShadeTools">
+    <div class="startup-title">SHADETOOLS CREATOR OS</div>
+    <div class="startup-loader"><i></i><i></i><i></i><i></i><i></i></div>
+    <span id="startup-status">OPENING YOUR CREATOR DESK</span>
+    <button id="startup-retry" class="startup-retry hidden" type="button">RETRY CONNECTION</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
